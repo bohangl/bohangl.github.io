@@ -9,6 +9,7 @@ export default function (config) {
   config.addShortcode("year", () => String(new Date().getUTCFullYear()));
   config.setLibrary("md", new MarkdownIt({ html: true, typographer: true }));
   config.addPassthroughCopy({ "src/assets/*.{css,js,webp,svg,jpg,jpeg,png,avif,gif,pdf}": "assets" });
+  config.addPassthroughCopy("src/google3005585c3cef02cb.html");
   config.addPassthroughCopy({ "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2": "assets/dm-sans.woff2" });
   config.addPassthroughCopy({ "node_modules/@fontsource-variable/dm-sans/LICENSE": "assets/dm-sans-license.txt" });
   config.addFilter("iso", date => new Date(date).toISOString().slice(0, 10));
