@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="/assets/weight-calibration.css">
+<figure class="years-demo">
+  <figcaption>Try the obvious fix</figcaption>
+  <div class="choices" role="radiogroup" aria-label="How to handle a second year">
+    <label><input type="radio" name="years" value="keep" checked>Keep both</label>
+    <label><input type="radio" name="years" value="block">Drop second</label>
+    <label><input type="radio" name="years" value="goal">What I wanted</label>
+  </div>
+  <div class="query single">
+    <span>“Who won in 2018?”</span>
+    <samp>marathon results in Berlin 2018 <b>2019</b></samp>
+    <strong class="cut">✓ Just right</strong>
+    <strong class="keep">× Extra year</strong>
+  </div>
+  <div class="query pair">
+    <span>“Compare 2018 and 2019.”</span>
+    <samp>marathon results in Berlin 2018 <b>2019</b></samp>
+    <strong class="cut">× Missing a year</strong>
+    <strong class="keep">✓ Both years</strong>
+  </div>
+  <small>Made-up examples. Both queries start the same way.</small>
+</figure>

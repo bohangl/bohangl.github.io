@@ -1,0 +1,25 @@
+---
+layout: base.njk
+permalink: /blog/
+title: Blog
+description: Experiments and thoughts on machine learning, information retrieval and building search systems by Bohang Li.
+---
+<section class="inner">
+  <h1>Blog</h1>
+  {% if collections.posts.length %}
+  <p class="lead">Experiments and thoughts on machine learning, search, and AI.</p>
+  <div id="filters" hidden>
+    <div role="group" aria-label="Filter posts">
+      <button aria-pressed="true" data-filter="">All</button>
+      <button aria-pressed="false" data-filter="Experiment">Experiments</button>
+      <button aria-pressed="false" data-filter="Thought">Thoughts</button>
+    </div>
+    <input type="search" aria-label="Search posts" placeholder="Search posts…">
+  </div>
+  <p id="empty" role="status" hidden>No matching posts. <button>Clear filters</button></p>
+  {% set posts = collections.posts %}
+  {% include "list.njk" %}
+  {% else %}
+  <p class="lead">No posts yet.</p>
+  {% endif %}
+</section>

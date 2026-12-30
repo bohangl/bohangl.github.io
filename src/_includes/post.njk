@@ -1,0 +1,11 @@
+---
+layout: base.njk
+---
+{% from "post-meta.njk" import postMeta %}
+<article class="reading inner">
+  <a href="/blog/" class="link back">{% include "arrow.njk" %} All posts</a>
+  <h1>{{ title | escape }}</h1>
+  {{ postMeta(labels, page.date, minutes, true) }}
+  <div class="prose">{{ content | safe }}</div>
+  <div class="end"><a href="/blog/" class="link back">{% include "arrow.njk" %} All posts</a><a href="mailto:{{ site.email }}?subject={{ title | urlencode }}">Reply by email</a></div>
+</article>

@@ -1,0 +1,22 @@
+---
+layout: base.njk
+title: Bohang Li · Machine Learning Engineer
+description: Bohang Li is a machine learning engineer interested in search and computer vision.
+---
+<section id="hero">
+  <div>
+    <h1>Hi, I’m <span>Bohang<svg viewBox="0 0 240 15" preserveAspectRatio="none" aria-hidden="true"><path d="M4 11Q95 -3 234 8Q243 10 234 12Q122 6 5 15Q-1 14 4 11Z"/></svg></span>.</h1>
+    <p>I’m a machine learning engineer interested in search and computer vision. I like testing ideas with small experiments.</p>
+    {% include "social.njk" %}
+  </div>
+  <img class="surface" src="/assets/surface.svg" width="400" height="270" alt="">
+</section>
+{% if collections.posts.length %}
+<section class="latest">
+  <div class="section-head"><h2>Latest posts</h2>
+    <a class="link" href="/blog/">View all posts {% include "arrow.njk" %}</a>
+  </div>
+  {% set posts = collections.posts | firstThree %}
+  {% include "list.njk" %}
+</section>
+{% endif %}

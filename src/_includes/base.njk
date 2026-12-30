@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ lang or 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title | escape }}{% if page.url != '/' %} · {{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="author" content="{{ site.name }}">
+  {% if noindex %}<meta name="robots" content="noindex">{% else %}
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:type" content="{% if category %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:image" content="{{ site.url }}/assets/preview.png">
+  {% if category %}
+  <meta property="article:published_time" content="{{ page.date | iso }}">
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ description | json | safe }},"datePublished":"{{ page.date | iso }}","url":"{{ site.url }}{{ page.url }}","author":{"@type":"Person","name":"{{ site.name }}","url":"{{ site.url }}/about/"}}
+  </script>
+  {% elif page.url == '/' %}
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"{{ site.name }}","url":"{{ site.url }}/","sameAs":["{{ site.github }}","{{ site.linkedin }}"]}
+  </script>
+  {% endif %}{% endif %}
+  <link rel="alternate" href="/feed.xml" title="Bohang Li’s blog" type="application/rss+xml">
+  <link rel="icon" href="/assets/point.svg">
+  <link rel="preload" href="/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+    if (location.pathname === "/" && ["#experience","#projects","#skills"].includes(location.hash)) {
+      location.replace("/about/");
+    }
+  </script>
+  <script src="/assets/site.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <nav aria-label="Main">
+      <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
+      <a href="/blog/" {% if page.url == '/blog/' %}aria-current="page"{% elif category %}aria-current="true"{% endif %}>Blog</a>
+      <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
+    </nav>
+    <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M21 13.1A9.1 9.1 0 0 1 10.9 3 9.1 9.1 0 1 0 21 13.1Z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+  <main class="wrap" id="main">{{ content | safe }}</main>
+  <footer class="wrap"><span>© {% year %} Bohang Li</span><a href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10"/><circle cx="5.5" cy="18.5" r="1.5" fill="currentColor"/></svg> RSS</a></footer>
+</body>
+</html>

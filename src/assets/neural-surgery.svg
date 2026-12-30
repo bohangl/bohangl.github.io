@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 104" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Fine tweezers adjusting a single gold weight in a neural network</title>
+  <defs>
+    <circle id="neuron" r="5.6" fill="#fffdf5" stroke="#323437" stroke-width="1.75"/>
+    <linearGradient id="gold" x1="0" y1="0" x2=".6" y2="1">
+      <stop stop-color="#ffe398"/>
+      <stop offset="1" stop-color="#eaa124"/>
+    </linearGradient>
+  </defs>
+  <path fill="#f8f3e7" d="M0 0h150v104H0z"/>
+  <g stroke="#73736a" stroke-width="1.35">
+    <path d="M17 21L48 32 17 51 48 72 17 81M17 21L48 72M17 81L48 32"/>
+    <path d="M48 32L110 85 48 72M48 32L110 59 134 73 110 85"/>
+  </g>
+  <path d="M48 72Q64 70 80 53L110 59" stroke="#fffaf0" stroke-width="6"/>
+  <path d="M48 72Q64 70 80 53L110 59" stroke="#d69517" stroke-width="3.5"/>
+  <use href="#neuron" x="17" y="21"/><use href="#neuron" x="17" y="51"/>
+  <use href="#neuron" x="17" y="81"/><use href="#neuron" x="48" y="32"/>
+  <use href="#neuron" x="48" y="72"/><use href="#neuron" x="110" y="59"/>
+  <use href="#neuron" x="110" y="85"/><use href="#neuron" x="134" y="73"/>
+  <g stroke="#2d2920" stroke-width="1.8">
+    <circle cx="80" cy="53" r="9" fill="url(#gold)"/>
+    <path d="M75 52q.7-3.5 4-4" stroke="#fff8dd" stroke-width="2.2"/>
+    <g transform="translate(80 53) rotate(-39)">
+      <path fill="#b0b9bd" d="M-2 9L9 11 20 10 55 2 62 3 61 6 22 16 10 15 0 12Z"/>
+      <path fill="#fffefa" d="M-2-9L10-11 20-10 58 2 61 6Q68-2 61-5L22-16 10-15 0-12Z"/>
+      <path d="M34-11l-1.6 5m6-3.8L37-5m6-3.6-1.6 5m5.9-3.7-1.6 5" stroke-width="1.3"/>
+    </g>
+  </g>
+  <path d="M59 26l5 6m7-13 1.5 8m-21 13 8 1m25 31 2 6m-12-4-2 8" stroke="#bf8219" stroke-width="1.9"/>
+</svg>

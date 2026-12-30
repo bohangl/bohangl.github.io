@@ -1,0 +1,22 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Bohang Li</title>
+  <description>Experiments and thoughts on machine learning and search.</description>
+  <link>{{ site.url }}/blog/</link>
+  <atom:link href="{{ site.url }}/feed.xml" rel="self" type="application/rss+xml"/>
+  {% for post in collections.posts %}
+  <item>
+    <title>{{ post.data.title | escape }}</title>
+    <link>{{ site.url }}{{ post.url | escape }}</link>
+    <guid>{{ site.url }}{{ post.url | escape }}</guid>
+    <description>{{ post.data.description | escape }}</description>
+    <pubDate>{{ post.date | rssDate }}</pubDate>
+  </item>
+  {% endfor %}
+</channel>
+</rss>

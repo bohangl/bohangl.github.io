@@ -1,0 +1,17 @@
+{% from "post-meta.njk" import postMeta %}
+<ul class="posts">
+{% for post in posts %}
+  <li data-category="{{ post.data.category | escape }}">
+    <a href="{{ post.url }}">
+      <img src="/assets/{{ post.data.art or ('search' if post.data.category == 'Experiment' else 'idea') }}.svg" alt="" width="150" height="104">
+      <div>
+        {{ postMeta(post.data.labels, post.date, post.data.minutes) }}
+        {% set heading = 'h3' if page.url == '/' else 'h2' %}
+        <{{ heading }} lang="{{ post.data.lang }}">{{ post.data.title | escape }}</{{ heading }}>
+        <p lang="{{ post.data.lang }}">{{ post.data.description | escape }}</p>
+      </div>
+      {% include "arrow.njk" %}
+    </a>
+  </li>
+{% endfor %}
+</ul>

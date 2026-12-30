@@ -1,0 +1,16 @@
+<figure class="loss-map" hidden>
+  <figcaption>Two ways downhill</figcaption>
+  <div class="choices" role="radiogroup" aria-label="Choose a route">
+    <label><input type="radio" name="route" value="gradient" checked>Gradient descent</label>
+    <label><input type="radio" name="route" value="explore">Trial and error</label>
+  </div>
+  <canvas width="1300" height="720" role="img" aria-label="A curved valley. A line connects accepted edits. Crosses show rejected edits."></canvas>
+  <div class="walk">
+    <button type="button" aria-label="Previous step">←</button>
+    <input type="range" min="0" aria-label="Step along the route">
+    <button type="button" aria-label="Next step">→</button>
+  </div>
+  <output aria-live="polite"></output>
+  <small>Drag to retrace each route. Red crosses mark rejected edits. I picked the trial moves by hand on this toy surface, so the step counts don’t measure speed.</small>
+</figure>
+<script src="/assets/weight-calibration.js" defer></script>

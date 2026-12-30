@@ -1,0 +1,17 @@
+{% macro postMeta(labels, date, minutes, linked = false) %}
+<div class="meta">
+  <div class="post-tags">
+    {% for label in labels %}
+      {% if linked %}
+        <a class="post-tag" href="/blog/?tag={{ label | urlencode }}">{{ label | escape }}</a>
+      {% else %}
+        <span class="post-tag">{{ label | escape }}</span>
+      {% endif %}
+    {% endfor %}
+  </div>
+  <div class="post-date">
+    <time datetime="{{ date | iso }}">{{ date | displayDate }}</time>
+    <span>{{ minutes }} min read</span>
+  </div>
+</div>
+{% endmacro %}
