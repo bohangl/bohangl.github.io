@@ -32,6 +32,21 @@ test("All published pages are in the sitemap and readable without JavaScript", (
   }
 });
 
+test("The homepage declares a square PNG favicon and serves a root ICO fallback", () => {
+  const $ = load(read("/"));
+  const icon = $('head link[rel="icon"][type="image/png"]');
+  assert.equal(icon.attr("href"), "/favicon.png");
+  const png = readFileSync(file("/favicon.png"));
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a");
+  const width = png.readUInt32BE(16);
+  const height = png.readUInt32BE(20);
+  assert.ok(width === height && width > 48);
+  assert.equal(icon.attr("sizes"), `${width}x${height}`);
+  const ico = readFileSync(file("/favicon.ico"));
+  assert.equal(ico.subarray(0, 4).toString("hex"), "00000100");
+  assert.ok(ico.readUInt16LE(4) > 0);
+});
+
 test("RSS, homepage and archive match the published articles", () => {
   const posts = urls.filter(url => url.startsWith(origin + "/blog/") && url !== origin + "/blog/");
   const feed = xml("/feed.xml");

@@ -47,7 +47,7 @@ draft: true
 - `src/index.njk` 和 `src/about.njk` 包含个人介绍。
 - `src/_data/site.json` 保存域名、邮箱和社交链接。
 - `src/_includes/base.njk` 包含导航和结构化数据。
-- 浏览器标签页图标位于 `src/assets/point.svg`，首页曲面插图位于 `src/assets/surface.svg`。
+- 网站图标的原稿是 `src/assets/point.svg`。更换时同步导出 `src/favicon.png`（96×96）和 `src/favicon.ico`（16、32、48、96 像素），保留这两个文件名。首页曲面插图位于 `src/assets/surface.svg`。
 
 ## 发布与索引
 
